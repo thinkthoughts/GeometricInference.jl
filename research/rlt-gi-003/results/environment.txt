@@ -1,0 +1,25 @@
+# RLT-GI-003 environment (recorded 2026-12-11T22:13:47Z)
+Julia Version 1.13.3
+Commit 67ac47b9cd8 (2026-10-25 15:28 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 2 × Intel(R) Xeon(R) Processor @ 2.30GHz
+  WORD_SIZE: 64
+  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  GC: Built with stock GC
+Threads: 1 default, 1 interactive, 1 GC (on 2 virtual cores)
+BLAS: LBTConfig([ILP64] libopenblas64_.so)  threads=1
+
+## OpenBLAS environment (absent from RLT-GI-002 environment.txt)
+OPENBLAS_CORETYPE=Haswell
+OPENBLAS_L2_SIZE=2048
+OPENBLAS_NUM_THREADS=1
+auto-detected core (variable unset): Cooperlake
+core with sandbox setting: Haswell
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+Flags: (includes avx512f)
+## lean: Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+## node: v22.23.5
+## RLT: thinkthoughts/rlt 6514e29a59e2805b7feded176763318afe05b1d5

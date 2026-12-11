@@ -1,0 +1,30 @@
+id	case	expected	observed	failing_files	outcome
+K01	B_summary fitted order 0.9998 → 1.9998	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	B_summary.tsv	as expected
+K02	DETERMINED error ×(1+1e-5)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	B_D2_strang_exact.tsv	as expected
+K03	near-zero DETERMINED 0 → 1e-10 (A3 ULA)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	A3_update_formulas.tsv	as expected
+K04	CHAOTIC cond4 mean 0.290 → 2.5 (bound 2.4754)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K05	CHAOTIC cond4 mean → NaN	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K06	CHAOTIC cond4 mean → negative	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K07	DETERMINED cond4 cov ×(1+1e-5)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K08	DIVERGENT cond16 mean → 9.0e6 (threshold 9.186e6)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K09	DIVERGENT cond16 rank 1 → 2	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K10	DIVERGENT cond16 cov → 1e10 (threshold 1.083e11)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K11	CHAOTIC x=2.1 mean → 2.7 (bound 2.6524)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_stability_threshold.tsv	as expected
+K12	2-cycle values x=1.5 first entry +1e-4	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_stability_threshold.tsv	as expected
+K13	near-zero DETERMINED x=0.9 mean 1.4e-17 → 1e-9	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_stability_threshold.tsv	as expected
+K14	stiff-mean trajectory step 100 +1e-3	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_stiff_mean_trajectory.tsv	as expected
+K15	C_stability text classification changed	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C_stability.tsv	as expected
+K16	A1 dispatch outcome MethodError → OK	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	A1_dispatch_coverage.tsv	as expected
+K17	file deleted (B_summary.tsv)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	B_summary.tsv	as expected
+K18	row deleted (B_D1_strang_stein_halfstein.tsv)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	B_D1_strang_stein_halfstein.tsv	as expected
+K19	DETERMINED_BY_ENSEMBLE d=5,N=4 mean ×(1+1e-4)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K20	DETERMINED cond8 (dt·λmax=500) mean ×(1+1e-4)	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+K21	two corruptions: K04 + K07	DOES_NOT_REPRODUCE	DOES_NOT_REPRODUCE	C5_bw_conditioning.tsv	as expected
+L01	limit: CHAOTIC cond4 mean → 2.47 (inside bound)	REPRODUCES	REPRODUCES		as expected
+L02	limit: DETERMINED error ×(1+1e-7) (below rtol)	REPRODUCES	REPRODUCES		as expected
+L03	limit: DIVERGENT cond16 mean → 1e20	REPRODUCES	REPRODUCES		as expected
+V:A3_gi002_under_skylakex	environment variant (accepted)	REPRODUCES	REPRODUCES		as expected (5 PASS_INVARIANT)
+V:A3_gi002_under_Sandybridge	environment variant (accepted)	REPRODUCES	REPRODUCES		as expected (5 PASS_INVARIANT)
+V:A3_gi002_under_Nehalem	environment variant (accepted)	REPRODUCES	REPRODUCES		as expected (5 PASS_INVARIANT)
+V:A3_gi002_under_Prescott	environment variant (accepted)	REPRODUCES	REPRODUCES		as expected (5 PASS_INVARIANT)
+V:A3_gi002_under_auto	environment variant (accepted)	REPRODUCES	REPRODUCES		as expected (5 PASS_INVARIANT)

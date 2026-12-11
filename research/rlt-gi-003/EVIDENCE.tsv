@@ -1,0 +1,19 @@
+claim_id	claim	class	evidence_files	replay_step
+GI002-VPS	RLT-GI-002 VPS replay: 12/13 gates; numerical comparison FAIL (29/31); preserved unchanged	R	results/F0_gi002_vps_replay_record.md; criteria/vps_reported.tsv; ../rlt-gi-002/ (unchanged)	GI-002 manifest check
+S1	OpenBLAS kernel selection reproduces the VPS values exactly (SkylakeX/auto)	N	results/A1_perturbation_matrix.tsv; scripts/run_case.jl; scripts/traj_diff.jl	attribution
+S2	Julia CPU target and BLAS thread count leave trajectories bit-identical	N	results/A1_perturbation_matrix.tsv	attribution
+S3	First differing intermediate is a BLAS reduction (gemv μ=X*w under SkylakeX; gemm Σ under Sandybridge/Nehalem/Prescott); replay equals package step bitwise	N,C	results/A2_op_attribution_cond4.tsv; results/A2_op_attribution_cond16.tsv; scripts/op_attrib.jl	attribution
+S4	Running RLT-GI-002 under each other kernel reproduces the VPS comparator outcome (2 of 31 differing, same files)	N	results/A3_gi002_under_*/; results/A3_gi002_comparator_under_skylakex.log	regression tests
+S5	Sandbox sets OPENBLAS_CORETYPE=Haswell; RLT-GI-002 environment.txt omitted it; host auto-detects Cooperlake	N	results/A0_host.txt	attribution
+M1	Reduced (mu,Sigma) model equals package in stable regimes (<=1.8e-15 rel, 50 steps; 1e-12 over 200 steps)	C	results/B1_reduced_vs_package.tsv; reference/BWReference.jl; scripts/test_gi003.jl	dynamics; tests
+M2	Finite-time Lyapunov exponent 0.563/step at cond 1e4 dt*lmax=5; Float64 horizon ~65 steps; ~16,000 bits for step 20000	N	results/B2_sensitivity.tsv	dynamics
+M3	Local multipliers 1-dt*p_i (mean), 1-dt(p_i+p_j) (covariance); locally stable iff dt*lmax<1	C,N,F	results/B3_local_multipliers.tsv; lean/GI003.lean local_stability_iff, mode_stable	dynamics; Lean
+M4	Global: scalar map converges from all 241 starts for x<1; flip bifurcation at x=1; clipped 2-cycle neutral with ratio e; 2-D random starts converge iff below threshold (numerical)	N	results/B4_scalar_basin_scan.tsv; results/B4_flip_bifurcation.tsv; results/B4_2d_random_starts.tsv; results/C1_seed_ensemble.tsv	dynamics; seeds
+M5	cond 1e16 divergence requires the eps_Sigma floor (bounded with floor 0 at same dt)	N	results/B4_cond16_mechanism.tsv	dynamics
+M6	Invariant envelope |e_i'| <= max(|e_i|, 2 sqrt(Sigma_reg,ii)); package obeys it at every step checked	F,C	lean/GI003.lean capped_step_invariant, trajectory_bound, stays_inside, mahalanobis_component_*; scripts/test_gi003.jl	Lean; tests
+K1	Pre-registered classification marks exactly the kernel-sensitive cells, computed without reading results	N	criteria/classification.tsv; criteria/classify.jl; commit 8932ec1	classification
+K2	Class-aware comparator: 5/5 kernel variants REPRODUCE; 21/21 corruptions detected and localized; 3/3 declared limits accepted	N	results/E_criteria/E2_corruption_suite.tsv; results/E_criteria/E1_skylakex_v2_report.tsv; criteria/compare_v2.jl; criteria/CRITERIA.md	corruption suite
+K3	VPS-reported values PASS_INVARIANT and equal this study's SkylakeX run to 10 digits	R,N	results/E_criteria/E3_vps_reported.tsv; criteria/vps_reported.tsv	VPS evaluation
+F1	11 audited core-Lean theorems, standard axioms only	F	lean/GI003.lean; lean/GI003Audit.lean; results/D_lean_axioms.txt	Lean
+F2	RLT kernel: GI003.R5-R7 ACCEPT; 2^9 instance exceeds term-node limit; GI002.R1-R3 hashes unchanged	F	rlt/goals.tsv; rlt/proofs/; results/D_rlt_registrations.tsv; results/D_rlt_R7_n9_resource_limit.txt	RLT
+V1	VIS-002 reference: JS port matches Julia (<=2.7e-15 stable; envelope in chaotic regimes)	C	reference/bw_reference.js; reference/vis002_vectors.json; reference/test_bw_reference.js; reference/REFERENCE.md	JS reference

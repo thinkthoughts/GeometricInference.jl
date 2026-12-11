@@ -1,0 +1,6 @@
+# Values as reported by the user for the independent VPS replay of RLT-GI-002 (message of 2026-12-11).
+# Source evidence: ~/rlt-gi-002-vps-evidence/ on the VPS (SHA-256 manifest verified there); not yet in this repository.
+# file	row	metric	committed_original	vps_reported
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=5	mean_err	0.2902021237	1.124650425
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	mean_err	2.689342597e43	5.629508645e15
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	cov_err	4.316467287e100	4.352736011e28

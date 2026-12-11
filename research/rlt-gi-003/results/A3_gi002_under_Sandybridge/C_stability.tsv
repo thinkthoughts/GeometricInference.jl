@@ -1,0 +1,35 @@
+id	construction	observation	classification
+C1a	sample(Inf * Wasserstein())	accepted; finite state after 2 steps = false; particles[1]=NaN	REACHABLE: silent non-finite state
+C1b	sample(Wasserstein() ⊕ Inf * FisherRao())	NaN log-weights = true; ess=NaN	REACHABLE: silent NaN weights
+C1c	sample(1e300 * Wasserstein(); dt=1e10) (finite α, α·dt overflows)	finite state = false	REACHABLE: overflow of α·dt, silent
+C1d	sample(1e-300 * Wasserstein(); dt=1e-300) (α·dt underflows to 0)	finite = true; identity step = true	well-defined (zero-length step)
+C2	dt=NaN, Wasserstein()	runs; finite=false; NaN weights=false	REACHABLE: silent non-finite
+C2	dt=NaN, FisherRao()	runs; finite=false; NaN weights=true	REACHABLE: silent non-finite
+C2	dt=NaN, Stein(k)	runs; finite=false; NaN weights=false	REACHABLE: silent non-finite
+C2	dt=NaN, Wasserstein() ⊕ FisherRao()	runs; finite=false; NaN weights=true	REACHABLE: silent non-finite
+C2	dt=Inf, Wasserstein()	runs; finite=false; NaN weights=false	REACHABLE: silent non-finite
+C2	dt=Inf, FisherRao()	runs; finite=false; NaN weights=true	REACHABLE: silent non-finite
+C2	dt=Inf, Stein(k)	runs; finite=false; NaN weights=false	REACHABLE: silent non-finite
+C2	dt=Inf, Wasserstein() ⊕ FisherRao()	runs; finite=false; NaN weights=true	REACHABLE: silent non-finite
+C2	dt=0, Wasserstein()	runs; finite=true; NaN weights=false	well-defined (identity)
+C2	dt=0, FisherRao()	runs; finite=true; NaN weights=false	well-defined (identity)
+C2	dt=0, Stein(k)	runs; finite=true; NaN weights=false	well-defined (identity)
+C2	dt=0, Wasserstein() ⊕ FisherRao()	runs; finite=true; NaN weights=false	well-defined (identity)
+C2	dt=-0.05, Wasserstein()	throws DomainError (sqrt of -0.1)	REACHABLE: late low-level error
+C2	dt=-0.05, FisherRao()	runs; finite=true; NaN weights=false	REACHABLE: silent reversed-time flow
+C2	dt=-0.05, Stein(k)	runs; finite=true; NaN weights=false	REACHABLE: silent reversed-time flow
+C2	dt=-0.05, Wasserstein() ⊕ FisherRao()	throws DomainError (sqrt of -0.05)	REACHABLE: late low-level error
+C2r	FisherRao on fixed grid, T=±0.5: discrete KL(w‖π-weights)	KL start 0.6754, dt>0 → 0.1965, dt<0 → 1.7942	negative dt moves away from π, no error
+C3a	sample(FisherRao(); initial_params=[-3]) on Exponential(1) (support x>0)	all log π = -Inf; NaN weights=true; ess=NaN; resampled=false	REACHABLE: silent NaN weights (GI-F02)
+C3b	same with Wasserstein() ⊕ FisherRao(), 30 steps	NaN weights at end=true; particles finite=true; NaN persists after particles enter support=true	REACHABLE: NaN is absorbing
+C3c	default init (randn), N=8 particles, 4000 seeds, Exponential(1)	NaN after first step in 6/4000 runs; initial cloud entirely in x≤0 in 6/4000 (P=2⁻⁸)	REACHABLE with default initialisation (exactly the all-outside seeds)
+C3d	FisherRao, initial_params=[2.4], target log density NaN for x>2.5	NaN weights=true	REACHABLE: one NaN contaminates all weights
+C3e	BW projection vs Fisher–Rao on non-finite log-weights	BW: silently uniform; FR: NaN	inconsistent contracts
+C4a	uniform weights, N=1…2000: ESS computed < N (round-off)	932 of 2000 N values; of those, systematic resampling of uniform weights lost a particle in 0	ess_threshold=1 resamples uniform clouds
+C4b	ess_threshold=1.0, Wasserstein ⊕ FisherRao, N=64	min/max ESS reported: 64.0 / 64.0 (resample every step)	within spec [1,N]
+C4c	FisherRao dt=1e4 (weight collapse)	ESS in [1,N] = true; finite=true	stable
+C5	Wasserstein() ↓ FullRankGaussian() conditioning sweep	see C5_bw_conditioning.tsv	see table
+C5t	BW projection on N(0,1/p): sweep of dt·p	see C5_bw_stability_threshold.tsv	REACHABLE: non-convergent cycles above threshold
+C5s	BW projection, P=diag(1e4,1), dt=0.05 (dt·λ=500), mean in stiff coord.	last 4 steps (σ units): 0.0746, -2.39, -0.895, 1.57	REACHABLE: stiff mean oscillation (trust region bounds it)
+C6	Strang Stein⊕0.5Stein, λh=3.950 (critical 4.0001)	|x_200| = 2.607e-07	bounded
+C6	Strang Stein⊕0.5Stein, λh=4.050 (critical 4.0001)	|x_200| = 2.799e+06	explicit-Euler instability (expected)

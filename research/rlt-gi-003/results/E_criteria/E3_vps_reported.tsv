@@ -1,0 +1,4 @@
+file	row	metric	committed_original	vps_reported	verdict_v2	detail	this_study_skylakex	skylakex_vs_vps
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=5	mean_err	0.2902021237	1.124650425	PASS_INVARIANT	CHAOTIC_BOUNDED, both in [0, 2.47535]	1.124650425e+00	equal to 10 significant digits
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	mean_err	2.689342597e43	5.629508645e15	PASS_INVARIANT	DIVERGENT, both ≥ 1e3 × step-0 (9.186e6)	5.629508645e+15	equal to 10 significant digits
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	cov_err	4.316467287e100	4.352736011e28	PASS_INVARIANT	DIVERGENT, both ≥ 1e3 × step-0 (1.083e11)	4.352736011e+28	equal to 10 significant digits

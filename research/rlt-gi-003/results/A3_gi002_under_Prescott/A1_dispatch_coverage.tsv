@@ -1,0 +1,24 @@
+geometry	documented_in	outcome	detail
+Wasserstein()	grammar ex1 / execution ex1	OK	finite state
+Stein(k)	grammar ex2	OK	finite state
+Wasserstein() ⊕ 0.5*FisherRao()	README / grammar ex3 / execution ex2	OK	finite state
+(Newton()*FisherRao()) ↓ FullRankGaussian()	grammar ex4	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::ProjectedGeometry{PreconditionedGeometry{Newton, FisherRao}, FullR
+Newton()*Stein(k)	grammar ex5	OK	finite state
+(Wasserstein() ⊕ 0.5*Stein(k)) ↓ GaussianMixture(5)	grammar ex6	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::ProjectedGeometry{SumGeometry{Tuple{Wasserstein, ScaledGeometry{Fl
+CovPreconditioner()*Wasserstein()	grammar ex7	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::PreconditionedGeometry{CovPreconditioner, Wasserstein}, ::GaussTar
+M*Wasserstein() ⊕ FisherRao() ⊕ Stein(k)	grammar ex8	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::PreconditionedGeometry{MatrixPreconditioner{Matrix{Float64}}, Wass
+Stein(MedianRBF())	execution ex3	OK	finite state
+Wasserstein() ↓ FullRankGaussian()	execution ex4	OK	finite state
+Wasserstein() ↓ MeanFieldGaussian()	execution.md BW section	OK	finite state
+Newton()*Wasserstein()	execution ex5	OK	finite state
+Newton()*Stein(MedianRBF())	execution ex5	OK	finite state
+(Newton()*Wasserstein()) ⊕ 0.5*FisherRao()	execution.md Newton section	OK	finite state
+(Wasserstein() ↓ FullRankGaussian()) ⊕ FisherRao()	execution.md BW section ('composes naturally')	OK	finite state
+Constrained(Wasserstein(), BoxConstraint)	execution ex6 (box variant)	OK	finite state
+Wasserstein() ⊕ Constrain(BoxConstraint)	execution.md constraints	OK	finite state
+MatrixPreconditioner(M)*Wasserstein()	grammar table	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::PreconditionedGeometry{MatrixPreconditioner{Matrix{Float64}}, Wass
+2.0*(Wasserstein() ⊕ FisherRao())	grammar: α*G for any G	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::SumGeometry{Tuple{Wasserstein, FisherRao}}, ::GaussTarget, ::Forwa
+Constrained(Wasserstein() ⊕ FisherRao(), Box)	grammar+constraints composition	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::SumGeometry{Tuple{Wasserstein, FisherRao}}, ::GaussTarget, ::Forwa
+Stein(Matern32Kernel())	grammar: Stein(k::Kernel)	MethodError	MethodError: no method matching _rbf_h2(::Matern32Kernel{Distances.Euclidean}, ::Matrix{Float64}) The function `_rbf_h2` exists, but no method is defined for th
+Wasserstein() with integrator=Strang	execution.md integrator table	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::Wasserstein, ::GaussTarget, ::Strang, ::GeometricSampler{GradientF
+Wasserstein() ⊕ FisherRao() with integrator=ForwardEuler	execution.md integrator table	MethodError	MethodError: no method matching step_geometry!(::MersenneTwister, ::ParticleState{Float64}, ::SumGeometry{Tuple{Wasserstein, FisherRao}}, ::GaussTarget, ::Forwa

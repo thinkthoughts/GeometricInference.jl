@@ -146,7 +146,9 @@ write_tsv(joinpath(OUT, "B3_local_multipliers.tsv"), ("P", "dt", "dt_lambda_max"
 # Scalar covariance map in u = σ²p, x = dt·p (floor inactive for u·(1/p) ≥ 1e-6):
 #   u' = u·exp(2·clamp(x(1/u − 1), −½, ½))
 g(u, x) = u * exp(2 * clamp(x * (1 / u - 1), -0.5, 0.5))
-function classify(u0, x; n=4000)
+# horizon scaled to the slowest local rate: n ≈ 30/(1 − |g'(1)|) near x = 1
+horizon(x) = min(2_000_000, 4000 + ceil(Int, 30 / max(1 - abs(1 - 2x), 1e-6)))
+function classify(u0, x; n=horizon(x))
     u = u0
     for _ in 1:n
         u = g(u, x)
@@ -162,7 +164,7 @@ for x in (0.1, 0.5, 0.9, 0.99, 0.999, 1.001, 1.01, 1.1, 1.5, 2.0, 3.0, 10.0)
     for u0 in exp10.(range(-6, 6; length=241))
         c = classify(u0, x); cls[c] = get(cls, c, 0) + 1
     end
-    u = 0.7; for _ in 1:4000; u = g(u, x); end
+    u = 0.7; for _ in 1:horizon(x); u = g(u, x); end
     cyc = (u, g(u, x))
     push!(b4, (x, get(cls, "fixed", 0), get(cls, "2-cycle", 0), get(cls, "other", 0), @sprintf("%.6f/%.6f", minimum(cyc), maximum(cyc))))
     @printf("B4 scalar x=%-6g fixed %3d  2-cycle %3d  other %d  (late values %s)\n", x, b4[end][2:end]...)
@@ -180,26 +182,33 @@ end
 write_tsv(joinpath(OUT, "B4_flip_bifurcation.tsv"), ("x", "cycle_amplitude", "amplitude_over_sqrt_x_minus_1"), flip)
 foreach(r -> @printf("B4 flip x=%-7g amplitude %s  ratio %s\n", r...), flip)
 
-# 2-D: random SPD initial covariances and means, dt·λmax < 1 vs > 1 (reference model)
+# 2-D: random SPD initial covariances and means (reference model). Horizon
+# scaled to the slowest local multiplier ρ_min = min over modes of (1 − |mult|):
+# n = 30/ρ_min, so convergence to 1e-6 is resolvable; outcomes: converged,
+# not converged (states listed by their late behaviour).
 b4b = Any[]
 let rng = MersenneTwister(99)
-    for (P, dt) in (([2.0 0.7; 0.7 1.0], 0.4), ([1e2 0; 0 1e-2], 0.0099), ([2.0 0.7; 0.7 1.0], 0.5), ([1e2 0; 0 1e-2], 0.0101))
+    for (P, dt, nstarts) in (([2.0 0.7; 0.7 1.0], 0.4, 200), (Matrix(Diagonal([1e2, 1e-2])), 0.0099, 20),
+                             ([2.0 0.7; 0.7 1.0], 0.5, 200), (Matrix(Diagonal([1e2, 1e-2])), 0.0101, 20))
+        pe = eigvals(Symmetric(P))
+        mult = [1 - dt * pe[1], 1 - dt * pe[2], 1 - 2dt * pe[1], 1 - dt * sum(pe), 1 - 2dt * pe[2]]
+        gap = minimum(1 .- abs.(mult))
+        n = gap > 0 ? min(400_000, ceil(Int, 30 / gap)) : 20_000
         p = BWParams([0.3, -0.2], P, dt)
-        conv = 0; tot = 200
-        for _ in 1:tot
+        conv = 0
+        for _ in 1:nstarts
             L = randn(rng, 2, 2) .* exp10.(rand(rng, 2, 2) .* 4 .- 2)
             Σ0 = L * L' + 1e-4I
             μ0 = [0.3, -0.2] .+ randn(rng, 2) .* 10
-            s = bw_run(BWState(μ0, Σ0), p, 20000)
+            s = bw_run(BWState(μ0, Σ0), p, n)
             me, ce = metrics(s, p)
             conv += (me < 1e-6 && ce < 1e-6)
         end
-        λmax = maximum(eigvals(Symmetric(P)))
-        push!(b4b, (string(P), dt, @sprintf("%.4f", dt * λmax), conv, tot))
-        @printf("B4 2-D P=%-26s dt·λmax=%.4f converged %d/%d random starts\n", string(P), dt * λmax, conv, tot)
+        push!(b4b, (string(P), dt, @sprintf("%.4f", dt * maximum(pe)), @sprintf("%.6f", maximum(abs.(mult))), n, conv, nstarts))
+        @printf("B4 2-D P=%-26s dt·λmax=%.4f ρ=%.6f n=%d converged %d/%d random starts\n", string(P), dt * maximum(pe), maximum(abs.(mult)), n, conv, nstarts)
     end
 end
-write_tsv(joinpath(OUT, "B4_2d_random_starts.tsv"), ("P", "dt", "dt_lambda_max", "converged", "total"), b4b)
+write_tsv(joinpath(OUT, "B4_2d_random_starts.tsv"), ("P", "dt", "dt_lambda_max", "spectral_radius", "steps", "converged", "total"), b4b)
 
 # cond 1e16: role of the ε_Σ floor and of the step size (reference model, Float64)
 b4c = Any[]

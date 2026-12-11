@@ -1,0 +1,35 @@
+file	row	metric	class	lyapunov_per_step	ladder_saturated	predicted_f64_rel_sensitivity	initial_mean_err	initial_cov_err	mean_err_invariant_bound	bound_entry_step	diagonal_P	rank_deficient_identity_P
+C5_bw_conditioning.tsv	well-conditioned d=2	mean_err	DETERMINED	-0.004852	false	2.842e-12	1.299055182e+00	1.819508065e+00	0.000000000e+00	0	false	false
+C5_bw_conditioning.tsv	well-conditioned d=2	cov_err	DETERMINED	0.000000	false	2.842e-12	1.299055182e+00	1.819508065e+00	0.000000000e+00	0	false	false
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=5	mean_err	CHAOTIC_BOUNDED	0.534602	true	1.000e+300	9.185707281e+00	1.074145156e+02	2.475351622e+00	24	true	false
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=5	cov_err	DETERMINED	0.000000	false	1.421e-10	9.185707281e+00	1.074145156e+02	2.475351622e+00	24	true	false
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=0.5	mean_err	DETERMINED	0.000000	false	1.421e-09	9.185707281e+00	1.074145156e+02	2.000101998e+00	200000	true	false
+C5_bw_conditioning.tsv	cond 1e4 d=2, dt·λmax=0.5	cov_err	DETERMINED	0.000000	false	1.421e-09	9.185707281e+00	1.074145156e+02	2.000101998e+00	200000	true	false
+C5_bw_conditioning.tsv	cond 1e8 d=2, dt·λmax=500	mean_err	DETERMINED	-0.003419	false	1.421e-10	9.185707281e+01	1.083382846e+04	2.380425239e+01	20000	true	false
+C5_bw_conditioning.tsv	cond 1e8 d=2, dt·λmax=500	cov_err	DETERMINED	-0.000498	false	1.421e-10	9.185707281e+01	1.083382846e+04	2.380425239e+01	20000	true	false
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	mean_err	DIVERGENT	0.216144	true	1.000e+300	9.185707281e+03	1.083476264e+08	0.000000000e+00	0	true	false
+C5_bw_conditioning.tsv	cond 1e16 d=2, dt·λmax=5e6	cov_err	DIVERGENT	0.477697	true	1.000e+300	9.185707281e+03	1.083476264e+08	0.000000000e+00	0	true	false
+C5_bw_conditioning.tsv	d=5, N=4 (N ≤ d)	mean_err	DETERMINED_BY_ENSEMBLE	NaN	false	3.407e-13	6.590744283e-01	2.304105129e+00	NaN	0	true	true
+C5_bw_conditioning.tsv	d=5, N=4 (N ≤ d)	cov_err	DETERMINED_BY_ENSEMBLE	NaN	false	3.331e-16	6.590744283e-01	2.304105129e+00	NaN	0	true	true
+C5_bw_conditioning.tsv	d=5, N=6 (N = d+1)	mean_err	DETERMINED	-0.047242	false	2.842e-12	5.216288456e-01	1.259381369e+00	2.000003000e+00	400	true	false
+C5_bw_conditioning.tsv	d=5, N=6 (N = d+1)	cov_err	DETERMINED	-0.001107	false	2.842e-12	5.216288456e-01	1.259381369e+00	2.000003000e+00	400	true	false
+C5_bw_stability_threshold.tsv	0.5	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	0.5	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	0.9	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	0.9	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	0.99	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	0.99	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.000003000e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.01	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.847691891e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.01	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.847691891e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.1	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.647026846e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.1	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.647026846e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.5	mean_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.489699674e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.5	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.489699674e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.9	mean_err	DETERMINED	-0.103136	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.690112628e+00	3000	true	false
+C5_bw_stability_threshold.tsv	1.9	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	1.690112628e+00	3000	true	false
+C5_bw_stability_threshold.tsv	2.1	mean_err	CHAOTIC_BOUNDED	0.062288	false	3.035e+70	1.328871482e-01	4.451016548e-02	2.652435625e+00	180	true	false
+C5_bw_stability_threshold.tsv	2.1	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.652435625e+00	180	true	false
+C5_bw_stability_threshold.tsv	3.0	mean_err	CHAOTIC_BOUNDED	0.435046	true	1.000e+300	1.328871482e-01	4.451016548e-02	2.248208840e+00	30	true	false
+C5_bw_stability_threshold.tsv	3.0	cov_err	DETERMINED	0.000000	false	2.132e-11	1.328871482e-01	4.451016548e-02	2.248208840e+00	30	true	false
+C5_stiff_mean_trajectory.tsv	all	mean_err	DETERMINED	0.000000	false	1.421e-12	1.010416811e+02	1.240856713e+04	2.472556409e+00	199	true	false
+C5_stiff_mean_trajectory.tsv	all	cov_err	DETERMINED	0.000000	false	1.421e-12	1.010416811e+02	1.240856713e+04	2.472556409e+00	199	true	false

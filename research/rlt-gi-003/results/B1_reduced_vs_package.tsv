@@ -1,0 +1,4 @@
+case	max_rel_diff_first50	first_step_stiff_mean_dev_gt_0.1sd
+cond4 dt·λmax=0.5	1.811578761e-15	none ≤ 3000
+cond4 dt·λmax=5	1.483494411e-05	60
+cond16 dt·λmax=5e6	3.434019207e-07	99

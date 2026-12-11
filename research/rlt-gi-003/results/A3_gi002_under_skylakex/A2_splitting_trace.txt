@@ -1,0 +1,6 @@
+# substep sequence executed by the package's SumGeometry dispatch, dt = 0.1
+Strang A⊕B            A(0.05) → B(0.1) → A(0.05)
+Strang A⊕B⊕C          A(0.05) → B(0.05) → C(0.1) → B(0.05) → A(0.05)
+Strang A⊕2B           A(0.05) → B(0.2) → A(0.05)
+LieTrotter A⊕B⊕C      A(0.1) → B(0.1) → C(0.1)
+default for A⊕B       A(0.05) → B(0.1) → A(0.05)

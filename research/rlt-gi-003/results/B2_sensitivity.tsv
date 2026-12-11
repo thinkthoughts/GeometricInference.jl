@@ -1,0 +1,7 @@
+quantity	value
+first_dev_256_vs_512_bits	329
+first_dev_512_vs_1024_bits	644
+first_dev_package_f64_vs_1024_bits	63
+lyapunov_per_step	0.563320
+bits_for_terminal_step_20000	16254
+predicted_f64_horizon_steps	65

@@ -1,0 +1,75 @@
+OK       A1_dispatch_coverage.tsv
+OK       A2_splitting_trace.txt
+OK       A3_update_formulas.tsv
+OK       A4_scaling_contract.tsv
+OK       B_D1_euler_scaled_stein.tsv
+OK       B_D1_lie_stein_halfstein.tsv
+OK       B_D1_strang_newtonstein_stein.tsv
+OK       B_D1_strang_stein_halfstein.tsv
+OK       B_D2_lietrotter_exact.tsv
+OK       B_D2_strang3_exact.tsv
+OK       B_D2_strang_euler.tsv
+OK       B_D2_strang_exact.tsv
+OK       B_D2_strang_rk2.tsv
+OK       B_D2_strang_scaled_exact.tsv
+OK       B_D3_heun_independent.tsv
+OK       B_D3_heun_via_package.tsv
+OK       B_S_strong_MC.tsv
+OK       B_S_strong_exact_SteinW.tsv
+OK       B_S_strong_exact_ULA.tsv
+OK       B_S_weak_m2_SteinW.tsv
+OK       B_S_weak_m2_ULA.tsv
+OK       B_S_weak_m2_WW.tsv
+OK       B_S_weak_mean_SteinW.tsv
+OK       B_S_weak_mean_ULA.tsv
+OK       B_S_weak_mean_WW.tsv
+OK       B_ULA_invariant_bias.tsv
+OK       B_summary.tsv
+DIFF     C5_bw_conditioning.tsv
+   line 2
+     committed: well-conditioned d=2 | 50 | 400 | 0.05 | 1.176889396e-07 | 1.501497093e-15 | 2 | true
+     fresh:     well-conditioned d=2 | 50 | 400 | 0.05 | 1.176889399e-07 | 1.459342339e-15 | 2 | true
+   line 3
+     committed: cond 1e4 d=2, dt·λmax=5 | 50 | 20000 | 0.05 | 2.902021237e-01 | 5.317383495e-01 | 2 | true
+     fresh:     cond 1e4 d=2, dt·λmax=5 | 50 | 20000 | 0.05 | 1.124650425e+00 | 5.317383495e-01 | 2 | true
+   line 4
+     committed: cond 1e4 d=2, dt·λmax=0.5 | 50 | 200000 | 0.005 | 4.936030201e-06 | 2.039986180e-09 | 2 | true
+     fresh:     cond 1e4 d=2, dt·λmax=0.5 | 50 | 200000 | 0.005 | 4.936030200e-06 | 2.040034364e-09 | 2 | true
+   line 6
+     committed: cond 1e16 d=2, dt·λmax=5e6 | 50 | 4000 | 0.05 | 2.689342597e+43 | 4.316467287e+100 | 1 | true
+     fresh:     cond 1e16 d=2, dt·λmax=5e6 | 50 | 4000 | 0.05 | 5.629508645e+15 | 4.352736011e+28 | 1 | true
+   line 8
+     committed: d=5, N=6 (N = d+1) | 6 | 400 | 0.05 | 6.409194842e-10 | 1.069527244e-14 | 5 | true
+     fresh:     d=5, N=6 (N = d+1) | 6 | 400 | 0.05 | 6.409200393e-10 | 8.520236504e-15 | 5 | true
+DIFF     C5_bw_stability_threshold.tsv
+   line 2
+     committed: 0.5 | 4.440892099e-16 | 3.469446952e-18 | 1.000000,1.000000,1.000000,1.000000
+     fresh:     0.5 | 4.440892099e-16 | 3.626574683e-18 | 1.000000,1.000000,1.000000,1.000000
+   line 3
+     committed: 0.9 | 2.220446049e-16 | 1.387778781e-17 | 1.000000,1.000000,1.000000,1.000000
+     fresh:     0.9 | 1.221245327e-15 | 2.222281035e-17 | 1.000000,1.000000,1.000000,1.000000
+   line 4
+     committed: 0.99 | 1.687538997e-14 | 4.857225733e-17 | 1.000000,1.000000,1.000000,1.000000
+     fresh:     0.99 | 2.320366121e-14 | 2.433716775e-17 | 1.000000,1.000000,1.000000,1.000000
+   line 5
+     committed: 1.01 | 1.465113758e-01 | 3.469446952e-18 | 1.207236,0.853489,1.207236,0.853489
+     fresh:     1.01 | 1.465113758e-01 | 5.658593876e-18 | 1.207236,0.853489,1.207236,0.853489
+   line 6
+     committed: 1.1 | 3.218279984e-01 | 0.000000000e+00 | 1.843463,0.678172,1.843463,0.678172
+     fresh:     1.1 | 3.218279984e-01 | 2.158525239e-17 | 1.843463,0.678172,1.843463,0.678172
+   line 7
+     committed: 1.5 | 4.452008300e-01 | 2.081668171e-17 | 1.508101,0.554799,1.508101,0.554799
+     fresh:     1.5 | 4.452008300e-01 | 4.178434052e-18 | 1.508101,0.554799,1.508101,0.554799
+   line 8
+     committed: 1.9 | 2.858822548e-01 | 8.673617380e-18 | 1.941173,0.714118,1.941173,0.714118
+     fresh:     1.9 | 2.858822548e-01 | 5.005132937e-16 | 1.941173,0.714118,1.941173,0.714118
+   line 9
+     committed: 2.1 | 3.529555507e-01 | 9.227459654e-01 | 1.758849,0.647044,1.758849,0.647044
+     fresh:     2.1 | 3.529555507e-01 | 9.266833180e-01 | 1.758849,0.647044,1.758849,0.647044
+   line 10
+     committed: 3.0 | 5.351448821e-01 | 8.247774706e-01 | 1.263607,0.464855,1.263607,0.464855
+     fresh:     3.0 | 5.351448821e-01 | 2.674888753e-01 | 1.263607,0.464855,1.263607,0.464855
+OK       C5_stiff_mean_trajectory.tsv
+OK       C_stability.tsv
+compared 31 result files, 2 differing
+exit 1

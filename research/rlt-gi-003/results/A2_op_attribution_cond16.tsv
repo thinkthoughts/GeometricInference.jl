@@ -1,0 +1,26 @@
+operation	kind	Haswell	SkylakeX	Sandybridge	Nehalem	Prescott
+μ = X*w	BLAS gemv	c51cfb0fdcfc9d3d	3d281d415c9d694b	c51cfb0fdcfc9d3d	c51cfb0fdcfc9d3d	c51cfb0fdcfc9d3d
+Xc = X .- μ	Julia broadcast	23363cd14f3fde98	2f3865d1c5d6edf1	23363cd14f3fde98	23363cd14f3fde98	23363cd14f3fde98
+scores	Julia (target)	df0167b437783069	df0167b437783069	df0167b437783069	df0167b437783069	df0167b437783069
+scores (package path)	BLAS gemv in target	df0167b437783069	df0167b437783069	df0167b437783069	df0167b437783069	df0167b437783069
+Σ = Symmetric(Xc_w*Xc')	BLAS gemm	df9255a5186d2536	df9255a5186d2536	9f1215563c4be635	7bd53e965269bf58	ad48c12cc6d43215
+b = scores*wf	BLAS gemv	b5444f67c5ac40f4	b5444f67c5ac40f4	0d824bd924bfcd35	b5444f67c5ac40f4	0d824bd924bfcd35
+C = (Xc.*wf')*scores'	BLAS gemm	b38a9c48c7107de2	b38a9c48c7107de2	f64df02c67ad6e6f	764e726197639515	5c8a701bfdd1346b
+eigen(Σ).values	LAPACK syevr	22be425a8a831a3d	22be425a8a831a3d	a24bddb8c2cc4024	00b292f3d8637a31	c2e635d67034b64d
+eigen(Σ).vectors	LAPACK syevr	6f517e5f91356b8d	6f517e5f91356b8d	a2332eea569632e0	1a98b9bebc350376	f81c3740a95b844c
+Σ_inv = V*D*V'	LAPACK syevr + BLAS gemm	eb8611c6ff711f5e	eb8611c6ff711f5e	a2006190eaa60b2e	900f0a18d84c739a	5c02ae9093f135c0
+M = Σ_inv*C	BLAS gemm	afc5ad04a755860a	afc5ad04a755860a	54f5955c59dfd80c	e6066f269756bd74	b1b0c43997d53261
+S	Julia broadcast	63a44578d43a233e	63a44578d43a233e	8ba7b200d47ca59a	e32ddbd8df683c39	b4410f586abe8c3b
+eigen(S).values	LAPACK syevr	0f25a2fe112c4cc4	0f25a2fe112c4cc4	bf25dc3e0ad7f594	9f63c7bf4759ee8a	95ebdb26232176cb
+eigen(S).vectors	LAPACK syevr	d33f4b7fb6a15008	d33f4b7fb6a15008	c995aa64fdabaa5a	ca154d6cc0a37a24	81bad8217e391dad
+scales	Julia exp	1cf553bc62a46745	1cf553bc62a46745	1cf553bc62a46745	1cf553bc62a46745	1cf553bc62a46745
+A = W*D*W'	BLAS gemm	01251a666d8c3448	01251a666d8c3448	00103510df5e4516	c12e36bf37748af4	faf64350c0878b66
+mahal² = dot(Δμ, Σ_inv*Δμ)	BLAS gemv + dot	f3b14a081a5baa51	f3b14a081a5baa51	b10cd3fc6736ad09	b13d2409add40ec6	296314eb502fc459
+Δμ	Julia	2dbe7960be79ef0b	2dbe7960be79ef0b	2dbe7960be79ef0b	5050a4db3e50411c	2dbe7960be79ef0b
+A*Xc	BLAS gemm	d70707d998d14fd6	9c030ec5d14a1d15	0171e972736814fc	0ee56aaa65bc17f8	099fd89fb9200931
+X' = μ .+ Δμ .+ A*Xc	Julia broadcast	89c725410c181cf5	89c725410c181cf5	1800c75bd71d99b6	89de56f74d451e54	6186e389973731ed
+# coretype=Haswell case=cond16 replay_equals_package_step=true
+# coretype=SkylakeX case=cond16 replay_equals_package_step=true
+# coretype=Sandybridge case=cond16 replay_equals_package_step=true
+# coretype=Nehalem case=cond16 replay_equals_package_step=true
+# coretype=Prescott case=cond16 replay_equals_package_step=true

@@ -1,0 +1,6 @@
+auto-detected kernel on this host: LBTConfig([ILP64] libopenblas64_.so)Cooperlake
+Architecture:                            x86_64
+Model name:                              Intel(R) Xeon(R) Processor @ 2.30GHz
+OPENBLAS_CORETYPE=Haswell
+OPENBLAS_L2_SIZE=2048
+OPENBLAS_NUM_THREADS=1

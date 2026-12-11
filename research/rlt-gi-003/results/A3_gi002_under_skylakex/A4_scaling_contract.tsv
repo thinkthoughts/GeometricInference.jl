@@ -1,0 +1,9 @@
+alpha	ScaledGeometry
+2.0	accepted (weight=2.0)
+1.0e-300	accepted (weight=1.0e-300)
+1.0e300	accepted (weight=1.0e300)
+Inf	accepted (weight=Inf)
+NaN	rejected (ArgumentError)
+0.0	rejected (ArgumentError)
+-1.0	rejected (ArgumentError)
+true	accepted (weight=true)

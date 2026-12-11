@@ -1,0 +1,23 @@
+experiment	scheme	fitted_order_last6	last_pairwise_order	expected
+D1_strang_stein_halfstein	Strang(dt): Stein(k) ⊕ 0.5*Stein(k) [package]	0.999799	0.999965	1 (Euler substeps)
+D1_lie_stein_halfstein	LieTrotter(dt): Stein(k) ⊕ 0.5*Stein(k) [package]	0.999824	0.999970	1
+D1_euler_scaled_stein	ForwardEuler(dt): 1.5*Stein(k) [package]	0.999388	0.999896	1
+D1_strang_newtonstein_stein	Strang(dt): (Newton()*Stein(k)) ⊕ Stein(k) [package]	1.000059	1.000011	1 (Euler substeps)
+D2_strang_exact	Strang dispatch, exact subflows	2.000001	2.000014	2
+D2_strang_euler	Strang dispatch, Euler subflows	1.001753	1.000305	1
+D2_strang_rk2	Strang dispatch, second-order subflows	2.003463	2.000601	2
+D2_lietrotter_exact	LieTrotter dispatch, exact subflows	0.999305	0.999879	1
+D2_strang3_exact	Strang dispatch, 3 terms, exact subflows	1.999999	2.000010	2
+D2_strang_scaled_exact	Strang dispatch, A ⊕ 2*B, exact subflows	1.999993	2.000000	2
+D3_heun_independent	Heun on A+B (independent of package)	2.004351	2.000752	2
+D3_heun_via_package	LinFlow(A+B,:rk2) via package ForwardEuler	2.004351	2.000752	2
+S_strong_exact_ULA	ULA: RMS |X_h(T) − X(T)| closed form	1.000687	1.000120	1 (additive noise)
+S_strong_exact_SteinW	SteinW: RMS |X_h(T) − X(T)| closed form	1.000163	1.000029	1 (additive noise)
+S_weak_mean_ULA	ULA: |E X_h(T) − E X(T)| closed form	1.000845	1.000147	1
+S_weak_m2_ULA	ULA: |E X_h(T)² − E X(T)²| closed form	1.001330	1.000231	1
+S_weak_mean_SteinW	SteinW: |E X_h(T) − E X(T)| closed form	1.000366	1.000064	1
+S_weak_m2_SteinW	SteinW: |E X_h(T)² − E X(T)²| closed form	0.999697	0.999949	1
+S_weak_mean_WW	WW: |E X_h(T) − E X(T)| closed form	1.000373	1.000065	1
+S_weak_m2_WW	WW: |E X_h(T)² − E X(T)²| closed form	1.000582	1.000101	1
+S_strong_MC_ULA	ULA: MC RMS vs finest, coupled paths, M=400	1.028671	1.039207	1
+S_strong_MC_SteinW	SteinW: MC RMS vs finest, coupled paths, M=400	1.017604	1.055208	1

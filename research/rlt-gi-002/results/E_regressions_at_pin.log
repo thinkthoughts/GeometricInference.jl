@@ -1,0 +1,299 @@
+ERROR: LoadError: Some tests did not pass: 10 passed, 16 failed, 0 errored, 0 broken.
+in expression starting at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:49
+in expression starting at /home/claude/GeometricInference.jl/research/rlt-gi-002/scripts/gi002e_regressions_at_pin.jl:6
+
+geometry weights are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:51
+  Expression: Inf * Wasserstein()
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:51 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:51 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62
+  Expression: GeometricSampler(flow; dt = dt)
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63
+  Expression: GeometricSampler(flow; integrator = Strang(dt))
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62
+  Expression: GeometricSampler(flow; dt = dt)
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63
+  Expression: GeometricSampler(flow; integrator = Strang(dt))
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62
+  Expression: GeometricSampler(flow; dt = dt)
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63
+  Expression: GeometricSampler(flow; integrator = Strang(dt))
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62
+  Expression: GeometricSampler(flow; dt = dt)
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63
+  Expression: GeometricSampler(flow; integrator = Strang(dt))
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62
+  Expression: GeometricSampler(flow; dt = dt)
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:62 [inlined]
+
+step sizes are finite and positive: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63
+  Expression: GeometricSampler(flow; integrator = Strang(dt))
+    Expected: ArgumentError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:60 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:63 [inlined]
+
+log-weight normalisation reports undefined weights: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69
+  Expression: GIR._normalize_logweights!(fill(-Inf, 4))
+    Expected: DomainError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+
+log-weight normalisation reports undefined weights: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:70
+  Expression: GIR._normalize_logweights!([0.0, NaN, 1.0])
+    Expected: DomainError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:70 [inlined]
+
+log-weight normalisation reports undefined weights: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:71
+  Expression: GIR._normalize_logweights!([0.0, Inf])
+    Expected: DomainError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:71 [inlined]
+
+log-weight normalisation reports undefined weights: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:78
+  Expression: AbstractMCMC.sample(MersenneTwister(3), AbstractMCMC.LogDensityModel(RegHalfLine()), sampler, 2; initial_params = [-3.0], progress = false)
+    Expected: DomainError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:78 [inlined]
+
+log-weight normalisation reports undefined weights: Test Failed at /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:83
+  Expression: AbstractMCMC.sample(MersenneTwister(5), AbstractMCMC.LogDensityModel(RegNaN()), sampler, 2; initial_params = [0.0], progress = false)
+    Expected: DomainError
+  No exception thrown
+  Stacktrace:
+   [1] do_test_throws(result::Test.ExecutionResult, orig_expr::Any, extype::Any)
+     @ Test /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:915
+   [2] top-level scope
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:50
+   [3] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [4] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:69 [inlined]
+   [5] macro expansion
+     @ /opt/julia-1.13.3/share/julia/stdlib/v1.13/Test/src/Test.jl:1967 [inlined]
+   [6] macro expansion
+     @ /home/claude/GeometricInference.jl/research/rlt-gi-002/proposed/regression_tests.jl:83 [inlined]
+Test Summary:                                        | Pass  Fail  Total  Time
+Regression                                           |   10    16     26  6.0s
+  geometry weights are finite and positive           |    5     1      6  1.4s
+  step sizes are finite and positive                 |    1    10     11  0.0s
+  log-weight normalisation reports undefined weights |    2     5      7  2.6s
+  Strang substep sequence                            |    1            1  0.1s
+  Strang with forward-Euler substeps is first order  |    1            1  1.8s
+RNG of the outermost testset: Xoshiro(0x61e4aeb75df107a2, 0x108b2ed2ad311b3c, 0x6900ef0698ed5d28, 0xead5375ea9957746, 0x0c5f69e7053d6e08)

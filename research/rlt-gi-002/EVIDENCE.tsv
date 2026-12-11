@@ -1,0 +1,19 @@
+claim_id	claim	class	evidence_files	replay_step
+BASE	Upstream baseline 68/68 at pin 0cc585c, Julia 1.13.3	N	results/baseline_pkg_test.log	baseline Pkg.test at pin
+GI-F01	ScaledGeometry accepts Inf; reachable NaN state through sample	N	results/A4_scaling_contract.tsv; results/C_stability.tsv (C1a,C1b)	gi002a, gi002c
+GI-F02	Non-finite logsumexp gives NaN log-weights; reachable and absorbing	N	results/C_stability.tsv (C3a-C3e)	gi002c
+GI-F03	Euler-substep Strang is first order	N,F	results/B_D1_*.tsv; lean/GI002.lean strangEuler_*; rlt/proofs/GI002.R1-R2	gi002b, Lean, RLT
+A1	10 of 23 documented/grammar-admitted compositions raise MethodError	N	results/A1_dispatch_coverage.tsv	gi002a
+A2	Strang executes A(h/2)B(h)A(h/2) with ForwardEuler substeps; scaling multiplies substep	C	results/A2_splitting_trace.txt	gi002a
+A3a	ULA and Fisher-Rao executed updates equal documented formulas	C	results/A3_update_formulas.tsv	gi002a
+A3b	BW projection executes exp(dt S) form with clipping; docs state affine form	C	results/A3_update_formulas.tsv	gi002a
+B-D1	Built-in Strang/LieTrotter/Euler paths are first order (commuting case, zero splitting error)	N,C	results/B_D1_*.tsv; results/B_summary.tsv	gi002b
+B-D2	Strang dispatch is second order with exact or second-order subflows; LieTrotter first order	N	results/B_D2_*.tsv	gi002b
+B-D3	Genuine second-order reference (Heun) order 2, package run equals independent run	N,C	results/B_D3_*.tsv	gi002b
+B-S	Strong order 1, weak order 1 for ULA, Stein+W, W+W; package one-step maps equal linear Gaussian recursions; MC agrees with closed form	C,N	results/B_S_*.tsv; results/B_ULA_invariant_bias.tsv	gi002b
+C2	dt NaN/Inf silent non-finite; dt<0 late DomainError or reversed flow	N	results/C_stability.tsv (C2, C2r)	gi002c
+C5t	BW projection converges iff dt*p<1 (covariance), dt*p<2 (mean); 2-cycles above	N,F	results/C5_bw_stability_threshold.tsv; lean/GI002.lean bw_linear_amp, euler_mean_amp	gi002c, Lean
+C5	Conditioning: divergence at cond 1e16 large dt; N<=d rank-deficient covariance	N	results/C5_bw_conditioning.tsv; results/C5_stiff_mean_trajectory.tsv	gi002c
+D-LEAN	14 core-Lean theorems, standard axioms only	F	lean/GI002.lean; lean/GI002Audit.lean; results/D_lean_axioms.txt	Lean
+D-RLT	GI002.R1-R3 ACCEPT under PEANO-ARITH; R4 exceeds term-node limit	F	rlt/goals.tsv; rlt/proofs/*.rlt; results/D_rlt_registrations.tsv; results/D_rlt_R4_resource_limit.txt	RLT
+E-PROP	Proposal: 94/94 on branch; regression file at pin 10 pass / 16 fail	P,N	proposed/0001-rlt-gi-002-proposed-corrections.patch; proposed/regression_tests.jl; results/E_proposal_pkg_test.log; results/E_regressions_at_pin.log	proposal Pkg.test; regressions at pin

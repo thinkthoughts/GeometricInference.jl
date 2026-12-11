@@ -1,0 +1,251 @@
+From 23540dd61bf0a68ffe62dd61e87cf6ebdbc4c279 Mon Sep 17 00:00:00 2001
+From: RLT FRO <noreply@anthropic.com>
+Date: Fri, 11 Dec 2026 13:55:23 -0700
+Subject: [PATCH] Proposed corrections from RLT-GI-002 (for review; not
+ submitted upstream)
+
+- ScaledGeometry: weights must be finite and positive (Inf was accepted and
+  produced non-finite particles or NaN log-weights).
+- GeometricSampler: integrator step size must be finite and positive (NaN/Inf
+  gave silent non-finite states; negative dt gave a late DomainError in ULA
+  and a silently reversed Fisher-Rao flow).
+- Fisher-Rao log-weight normalisation: raise DomainError when logsumexp is
+  not finite (all -Inf, or NaN/+Inf at a particle) instead of producing NaN
+  weights that persist.
+- docs/execution.md: Strang with forward-Euler substeps is first order; the
+  Bures-Wasserstein update is the clipped matrix-exponential form actually
+  executed, with its dt*lambda_max(P) < 1 convergence condition.
+- test/regression_tests.jl: 26 regression tests; existing 68 tests unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BTdQDQ4WRVjETtomiEGo16
+---
+ docs/src/execution.md      |  10 ++--
+ src/execution/particles.jl |   7 +++
+ src/execution/types.jl     |   7 +++
+ src/grammar/algebra.jl     |   3 +-
+ test/regression_tests.jl   | 118 +++++++++++++++++++++++++++++++++++++
+ test/runtests.jl           |   1 +
+ 6 files changed, 141 insertions(+), 5 deletions(-)
+ create mode 100644 test/regression_tests.jl
+
+diff --git a/docs/src/execution.md b/docs/src/execution.md
+index bfd5167..3c140f1 100644
+--- a/docs/src/execution.md
++++ b/docs/src/execution.md
+@@ -58,9 +58,11 @@ For single-particle states (`N == 1`), `ParticleState` also implements `Abstract
+ |---|---|---|
+ | `ForwardEuler` | `ForwardEuler(dt)` | Single-step explicit update with step size `dt` |
+ | `LieTrotter` | `LieTrotter(dt)` | Sequential first-order operator splitting over terms of a `SumGeometry` |
+-| `Strang` | `Strang(dt)` | Symmetric second-order operator splitting over terms of a `SumGeometry` |
++| `Strang` | `Strang(dt)` | Symmetric operator splitting over terms of a `SumGeometry`: half steps of the leading terms around a full step of the last term |
+ 
+-For `ScaledGeometry(α, G)`, the step size passed to `G` is scaled to `α * dt`.
++Each term of a `SumGeometry` is advanced by its own `ForwardEuler` update over the substep length. The composite schemes are therefore first-order accurate in `dt`, for `Strang` as well as `LieTrotter`. The symmetric `Strang` arrangement reaches second order when every term's subflow is solved exactly or by a second-order method.
++
++For `ScaledGeometry(α, G)`, the step size passed to `G` is scaled to `α * dt`. Step sizes (`dt`) and geometry weights (`α`) are finite and positive.
+ 
+ ---
+ 
+@@ -128,9 +130,9 @@ Given weighted particles $\{(x_j, w_j)\}_{j=1}^N$ with empirical mean $\hat\mu =
+ 
+ Particles are updated deterministically via:
+ 
+-$$x_j \leftarrow x_j + \Delta t\,\big(b + S(x_j - \hat\mu)\big)$$
++$$x_j \leftarrow \hat\mu + \Delta\mu + A\,(x_j - \hat\mu), \qquad A = \exp(\Delta t\,S), \qquad \Delta\mu = \Delta t\,b$$
+ 
+-which induces the exact Bures–Wasserstein geodesic step $\hat\mu' = \hat\mu + \Delta t\,b$, $\hat\Sigma' = (I + \Delta t\,S)\hat\Sigma(I + \Delta t\,S)^\top$ and composes naturally with `FisherRao()` via `Strang` / `LieTrotter` splitting.
++so that $\hat\mu' = \hat\mu + \Delta\mu$ and $\hat\Sigma' = A\hat\Sigma A^\top \succ 0$. Two safeguards apply per step: each eigenvalue of $\Delta t\,S$ is clipped to $[-\tfrac12, \tfrac12]$, and $\Delta\mu$ is shortened to Mahalanobis length at most 2 under $\hat\Sigma$. For a Gaussian target $\mathcal{N}(m, P^{-1})$ the fixed point is $\hat\mu = m$, $\hat\Sigma = P^{-1}$ (with at least $d + 1$ particles), and the update converges to it when $\Delta t\,\lambda_{\max}(P) < 1$. Larger steps settle into a cycle around the fixed point. The update composes with `FisherRao()` via `Strang` / `LieTrotter` splitting.
+ 
+ ### Wasserstein Newton (`Newton() * Wasserstein()`)
+ 
+diff --git a/src/execution/particles.jl b/src/execution/particles.jl
+index 4b81f78..a9752dc 100644
+--- a/src/execution/particles.jl
++++ b/src/execution/particles.jl
+@@ -6,6 +6,13 @@ end
+ 
+ function _normalize_logweights!(lw::Vector{T}) where {T}
+     lse = _logsumexp(lw)
++    isfinite(lse) || throw(
++        DomainError(
++            lse,
++            "Log-weights cannot be normalised: their logsumexp is $lse. This happens when " *
++            "the target log density is -Inf at every particle, or NaN or +Inf at some particle.",
++        ),
++    )
+     lw .-= lse
+     return lw
+ end
+diff --git a/src/execution/types.jl b/src/execution/types.jl
+index c8fb419..fe9d503 100644
+--- a/src/execution/types.jl
++++ b/src/execution/types.jl
+@@ -61,9 +61,16 @@ function GeometricSampler(
+         representation, default_representation(flow; n_particles, ess_threshold)
+     )
+     int = something(integrator, default_integrator(flow; dt=Float64(dt)))
++    _check_step_size(int.dt)
+     return GeometricSampler(flow, rep, int, ad)
+ end
+ 
++function _check_step_size(dt::Real)
++    (isfinite(dt) && dt > 0) ||
++        throw(ArgumentError("Integrator step size dt must be finite and positive, got $dt"))
++    return nothing
++end
++
+ mutable struct ParticleState{T<:AbstractFloat}
+     particles::Matrix{T}       # d × N
+     logweights::Vector{T}      # length N (normalized so logsumexp(logweights) ≈ 0)
+diff --git a/src/grammar/algebra.jl b/src/grammar/algebra.jl
+index a3f6b7d..23a4595 100644
+--- a/src/grammar/algebra.jl
++++ b/src/grammar/algebra.jl
+@@ -2,7 +2,8 @@ struct ScaledGeometry{T<:Real,G<:AbstractGeometry} <: AbstractGeometry
+     weight::T
+     geometry::G
+     function ScaledGeometry(w::T, g::G) where {T<:Real,G<:AbstractGeometry}
+-        w > 0 || throw(ArgumentError("Geometry weight must be positive, got $w"))
++        (isfinite(w) && w > 0) ||
++            throw(ArgumentError("Geometry weight must be finite and positive, got $w"))
+         return new{T,G}(w, g)
+     end
+ end
+diff --git a/test/regression_tests.jl b/test/regression_tests.jl
+new file mode 100644
+index 0000000..239acce
+--- /dev/null
++++ b/test/regression_tests.jl
+@@ -0,0 +1,118 @@
++# Regression tests for numerical contracts of scaling, log-weight normalisation,
++# step sizes and splitting order.
++
++using Test
++using Random
++using LinearAlgebra
++using AbstractMCMC
++using LogDensityProblems
++using KernelFunctions
++using GeometricInference
++
++const GIR = GeometricInference
++
++# N(m, P⁻¹), capability order 1
++struct RegGauss
++    m::Vector{Float64}
++    P::Matrix{Float64}
++end
++LogDensityProblems.dimension(t::RegGauss) = length(t.m)
++LogDensityProblems.capabilities(::Type{RegGauss}) = LogDensityProblems.LogDensityOrder{1}()
++LogDensityProblems.logdensity(t::RegGauss, x) = -0.5 * dot(x .- t.m, t.P * (x .- t.m))
++function LogDensityProblems.logdensity_and_gradient(t::RegGauss, x)
++    return (LogDensityProblems.logdensity(t, x), -(t.P * (x .- t.m)))
++end
++
++# Exponential(1) on x > 0: log density -Inf on x ≤ 0
++struct RegHalfLine end
++LogDensityProblems.dimension(::RegHalfLine) = 1
++LogDensityProblems.capabilities(::Type{RegHalfLine}) = LogDensityProblems.LogDensityOrder{0}()
++LogDensityProblems.logdensity(::RegHalfLine, x) = x[1] > 0 ? -x[1] : -Inf
++
++# Log density NaN for x > 0
++struct RegNaN end
++LogDensityProblems.dimension(::RegNaN) = 1
++LogDensityProblems.capabilities(::Type{RegNaN}) = LogDensityProblems.LogDensityOrder{0}()
++LogDensityProblems.logdensity(::RegNaN, x) = x[1] > 0 ? NaN : -0.5 * x[1]^2
++
++# Records the (term, substep) sequence executed by the SumGeometry dispatch
++struct RegRecord <: GIR.AbstractGeometry
++    name::Symbol
++    log::Vector{Tuple{Symbol,Float64}}
++end
++GIR.required_order(::RegRecord) = 0
++function GIR.step_geometry!(rng, state::GIR.ParticleState, g::RegRecord, ℓ, int::GIR.ForwardEuler, sampler)
++    push!(g.log, (g.name, int.dt))
++    return state
++end
++
++@testset "Regression" begin
++    @testset "geometry weights are finite and positive" begin
++        @test_throws ArgumentError Inf * Wasserstein()
++        @test_throws ArgumentError NaN * FisherRao()
++        @test_throws ArgumentError 0.0 * Wasserstein()
++        @test_throws ArgumentError -1.0 * Wasserstein()
++        @test (1e300 * Wasserstein()).weight == 1e300
++        @test (1e-300 * FisherRao()).weight == 1e-300
++    end
++
++    @testset "step sizes are finite and positive" begin
++        flow = GradientFlow(Wasserstein() ⊕ FisherRao())
++        for dt in (NaN, Inf, -Inf, 0.0, -0.05)
++            @test_throws ArgumentError GeometricSampler(flow; dt=dt)
++            @test_throws ArgumentError GeometricSampler(flow; integrator=Strang(dt))
++        end
++        @test GeometricSampler(flow; dt=0.05).integrator == Strang(0.05)
++    end
++
++    @testset "log-weight normalisation reports undefined weights" begin
++        @test_throws DomainError GIR._normalize_logweights!(fill(-Inf, 4))
++        @test_throws DomainError GIR._normalize_logweights!([0.0, NaN, 1.0])
++        @test_throws DomainError GIR._normalize_logweights!([0.0, Inf])
++        lw = GIR._normalize_logweights!([0.0, -Inf, log(3.0)])
++        @test sum(exp.(lw)) ≈ 1.0
++        @test exp(lw[3]) ≈ 0.75
++
++        # Reachable through sampling: every particle outside the target's support
++        sampler = GeometricSampler(GradientFlow(FisherRao()); dt=0.1, n_particles=20)
++        @test_throws DomainError AbstractMCMC.sample(
++            MersenneTwister(3), AbstractMCMC.LogDensityModel(RegHalfLine()), sampler, 2;
++            initial_params=[-3.0], progress=false,
++        )
++        # A NaN log density at one particle
++        @test_throws DomainError AbstractMCMC.sample(
++            MersenneTwister(5), AbstractMCMC.LogDensityModel(RegNaN()), sampler, 2;
++            initial_params=[0.0], progress=false,
++        )
++    end
++
++    @testset "Strang substep sequence" begin
++        trace = Tuple{Symbol,Float64}[]
++        g = RegRecord(:A, trace) ⊕ RegRecord(:B, trace) ⊕ 2.0 * RegRecord(:C, trace)
++        s = GeometricSampler(GradientFlow(g); dt=0.1, n_particles=1)
++        st = GIR.ParticleState(zeros(1, 1), [0.0], 0)
++        AbstractMCMC.step(MersenneTwister(0), AbstractMCMC.LogDensityModel(RegHalfLine()), s, st)
++        @test trace == [(:A, 0.05), (:B, 0.05), (:C, 0.2), (:B, 0.05), (:A, 0.05)]
++    end
++
++    @testset "Strang with forward-Euler substeps is first order" begin
++        # One particle under Stein(k) follows x' = ∇log π(x) exactly; on N(m, P⁻¹)
++        # Stein(k) ⊕ 0.5*Stein(k) is the linear flow x' = -1.5 P (x - m).
++        P = [2.0 0.6; 0.6 1.0]
++        m = [0.5, -1.0]
++        x0 = [2.0, 1.5]
++        target = RegGauss(m, P)
++        exact = m .+ exp(-1.5 * P) * (x0 .- m)
++        k = SqExponentialKernel()
++        errs = map((64, 128, 256, 512)) do n
++            s = GeometricSampler(GradientFlow(Stein(k) ⊕ 0.5 * Stein(k)); dt=1 / n, n_particles=1)
++            st = GIR.ParticleState(reshape(copy(x0), 2, 1), [0.0], 0)
++            for _ in 1:n
++                _, st = AbstractMCMC.step(MersenneTwister(0), AbstractMCMC.LogDensityModel(target), s, st)
++            end
++            norm(vec(st.particles) .- exact)
++        end
++        orders = [log2(errs[i] / errs[i + 1]) for i in 1:3]
++        @test all(o -> 0.95 < o < 1.05, orders)
++    end
++end
+diff --git a/test/runtests.jl b/test/runtests.jl
+index 02f6030..ff386ee 100644
+--- a/test/runtests.jl
++++ b/test/runtests.jl
+@@ -4,4 +4,5 @@ using Test
+     include("grammar_tests.jl")
+     include("execution_tests.jl")
+     include("turing_tests.jl")
++    include("regression_tests.jl")
+ end
+-- 
+2.43.0
+

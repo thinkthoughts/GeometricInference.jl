@@ -1,0 +1,8 @@
+case	N	steps	dt	mean_err_std_units	opnorm_SigmaP_minus_I	rank_Sigma	finite
+well-conditioned d=2	50	400	0.05	1.176889396e-07	1.501497093e-15	2	true
+cond 1e4 d=2, dt·λmax=5	50	20000	0.05	2.902021237e-01	5.317383495e-01	2	true
+cond 1e4 d=2, dt·λmax=0.5	50	200000	0.005	4.936030201e-06	2.039986180e-09	2	true
+cond 1e8 d=2, dt·λmax=500	50	20000	0.05	1.881328299e+00	1.035405317e+03	2	true
+cond 1e16 d=2, dt·λmax=5e6	50	4000	0.05	2.689342597e+43	4.316467287e+100	1	true
+d=5, N=4 (N ≤ d)	4	400	0.05	1.059126798e-03	1.000000000e+00	3	true
+d=5, N=6 (N = d+1)	6	400	0.05	6.409194842e-10	1.069527244e-14	5	true

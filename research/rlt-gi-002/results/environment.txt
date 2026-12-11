@@ -1,0 +1,99 @@
+# RLT-GI-002 environment (recorded 2026-12-11T20:57:36Z)
+Julia Version 1.13.3
+Commit 67ac47b9cd8 (2026-10-25 15:28 UTC)
+Build Info:
+  Official https://julialang.org release
+Platform Info:
+  OS: Linux (x86_64-linux-gnu)
+  CPU: 2 × Intel(R) Xeon(R) Processor @ 2.30GHz
+  WORD_SIZE: 64
+  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  GC: Built with stock GC
+Threads: 1 default, 1 interactive, 1 GC (on 2 virtual cores)
+
+## research env (research/rlt-gi-002/Project.toml + Manifest.toml)
+Status `/home/claude/GeometricInference.jl/research/rlt-gi-002/Manifest.toml`
+  [47edcb42] ADTypes v1.25.0
+  [80f14c24] AbstractMCMC v5.18.0
+  [1520ce14] AbstractTrees v0.4.5
+  [7d9f7c33] Accessors v0.1.46
+  [66dad0bd] AliasTables v1.1.3
+  [dce04be8] ArgCheck v2.5.0
+  [198e06fe] BangBang v0.4.9
+  [38540f10] CommonSolve v0.2.14
+  [34da2185] Compat v4.18.1
+  [a33af91c] CompositionsBase v0.1.2
+  [88cd18e8] ConsoleProgressMonitor v0.1.2
+  [187b0558] ConstructionBase v1.6.1
+  [9a962f9c] DataAPI v1.16.0
+  [864edb3b] DataStructures v0.19.7
+  [a0c0ee7d] DifferentiationInterface v0.7.22
+  [b4f34e82] Distances v0.10.12
+  [31c24e10] Distributions v0.25.136
+⌅ [ffbed154] DocStringExtensions v0.9.5
+  [1a297f60] FillArrays v1.19.0
+  [d9f16b24] Functors v0.5.5
+⌃ [a0844989] Gamma v1.1.0
+  [2d86bdd8] GeometricInference v0.1.0 `../..`
+  [34004b35] HypergeometricFunctions v0.3.31
+  [22cec73e] InitialValues v0.3.1
+  [3587e190] InverseFunctions v0.1.18
+  [92d709cd] IrrationalConstants v0.2.7
+  [692b3bcd] JLLWrappers v1.8.0
+  [ec8451be] KernelFunctions v0.11.1
+  [1d6d02ad] LeftChildRightSiblingTrees v0.3.0
+  [6fdf6af0] LogDensityProblems v2.2.1
+⌅ [2ab3a3ac] LogExpFunctions v0.3.29
+  [e6f89c97] LoggingExtras v1.3.0
+  [1914dd2f] MacroTools v0.5.17
+  [e1d29d7a] Missings v1.2.1
+  [bac558e1] OrderedCollections v2.0.3
+  [90014a1f] PDMats v0.11.41
+  [aea7be01] PrecompileTools v1.4.0
+  [21216c6a] Preferences v1.6.1
+  [33c8b6b6] ProgressLogging v0.1.6
+  [92933f4c] ProgressMeter v1.13.0
+  [43287f4e] PtrArrays v1.4.0
+  [1fd47b50] QuadGK v2.11.3
+  [189a3867] Reexport v1.2.2
+  [79098fc4] Rmath v0.9.0
+  [f2b01f46] Roots v3.0.16
+  [a2af1166] SortingAlgorithms v1.2.3
+  [276daf66] SpecialFunctions v2.9.2
+  [10745b16] Statistics v1.11.5
+  [82ae8749] StatsAPI v1.8.0
+  [2913bbd2] StatsBase v0.34.14
+  [4c63d2b9] StatsFuns v2.3.1
+  [62fd8b95] TensorCore v0.1.1
+  [5d786b92] TerminalLoggers v0.1.8
+  [efe28fd5] OpenSpecFun_jll v0.5.6+0
+  [f50d1b31] Rmath_jll v0.5.2+0
+  [56f22d72] Artifacts v1.11.0
+  [2a0f44e3] Base64 v1.11.0
+  [ade2ca70] Dates v1.11.0
+  [8ba89e20] Distributed v1.11.0
+  [b77e0a4c] InteractiveUtils v1.11.0
+  [ac6e5ff7] JuliaSyntaxHighlighting v1.12.0
+  [8f399da3] Libdl v1.11.0
+  [37e2e46d] LinearAlgebra v1.13.0
+  [56ddb016] Logging v1.11.0
+  [d6f4376e] Markdown v1.11.0
+  [de0858da] Printf v1.11.0
+  [9a3f8284] Random v1.11.0
+  [ea8e919c] SHA v1.0.0
+  [9e88b42a] Serialization v1.11.0
+  [6462fe0b] Sockets v1.11.0
+  [2f01184e] SparseArrays v1.13.0
+  [f489334b] StyledStrings v1.11.0
+  [4607b0f0] SuiteSparse
+  [fa267f1f] TOML v1.0.3
+  [8dfed614] Test v1.11.0
+  [cf7118a7] UUIDs v1.11.0
+  [4ec0a83e] Unicode v1.11.0
+  [e66e0078] CompilerSupportLibraries_jll v1.5.5+2
+  [4536629a] OpenBLAS_jll v0.3.30+0
+
+## upstream test env: test/Manifest.toml sha256 075c7f7014a81d448ba7d35e37a4e9e9f8d194acd1c79c392626f29d95709a7e
+## lean: Lean (version 4.34.0-rc2, x86_64-unknown-linux-gnu, commit 6a10ac8c22beadecabdbb0919c2b50214762f91d, Release)
+## RLT: thinkthoughts/rlt 6514e29a59e2805b7feded176763318afe05b1d5, rustc 1.97.0 (2d8144b78 2026-07-07)
+## host: Linux 6.18.44-fc-v1523 x86_64, 2 CPU

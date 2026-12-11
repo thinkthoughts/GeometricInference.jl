@@ -1,0 +1,2 @@
+RLT check       /home/claude/GeometricInference.jl/research/rlt-gi-002/rlt/proofs/GI002.R4.rlt
+verdict         MALFORMED — proof file would build 7010238 term nodes, above the limit 1000000

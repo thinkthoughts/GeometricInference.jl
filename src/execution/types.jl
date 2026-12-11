@@ -61,7 +61,14 @@ function GeometricSampler(
         representation, default_representation(flow; n_particles, ess_threshold)
     )
     int = something(integrator, default_integrator(flow; dt=Float64(dt)))
+    _check_step_size(int.dt)
     return GeometricSampler(flow, rep, int, ad)
+end
+
+function _check_step_size(dt::Real)
+    (isfinite(dt) && dt > 0) ||
+        throw(ArgumentError("Integrator step size dt must be finite and positive, got $dt"))
+    return nothing
 end
 
 mutable struct ParticleState{T<:AbstractFloat}

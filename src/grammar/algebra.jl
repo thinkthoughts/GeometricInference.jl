@@ -2,7 +2,8 @@ struct ScaledGeometry{T<:Real,G<:AbstractGeometry} <: AbstractGeometry
     weight::T
     geometry::G
     function ScaledGeometry(w::T, g::G) where {T<:Real,G<:AbstractGeometry}
-        w > 0 || throw(ArgumentError("Geometry weight must be positive, got $w"))
+        (isfinite(w) && w > 0) ||
+            throw(ArgumentError("Geometry weight must be finite and positive, got $w"))
         return new{T,G}(w, g)
     end
 end

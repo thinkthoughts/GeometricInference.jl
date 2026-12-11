@@ -58,9 +58,11 @@ For single-particle states (`N == 1`), `ParticleState` also implements `Abstract
 |---|---|---|
 | `ForwardEuler` | `ForwardEuler(dt)` | Single-step explicit update with step size `dt` |
 | `LieTrotter` | `LieTrotter(dt)` | Sequential first-order operator splitting over terms of a `SumGeometry` |
-| `Strang` | `Strang(dt)` | Symmetric second-order operator splitting over terms of a `SumGeometry` |
+| `Strang` | `Strang(dt)` | Symmetric operator splitting over terms of a `SumGeometry`: half steps of the leading terms around a full step of the last term |
 
-For `ScaledGeometry(α, G)`, the step size passed to `G` is scaled to `α * dt`.
+Each term of a `SumGeometry` is advanced by its own `ForwardEuler` update over the substep length. The composite schemes are therefore first-order accurate in `dt`, for `Strang` as well as `LieTrotter`. The symmetric `Strang` arrangement reaches second order when every term's subflow is solved exactly or by a second-order method.
+
+For `ScaledGeometry(α, G)`, the step size passed to `G` is scaled to `α * dt`. Step sizes (`dt`) and geometry weights (`α`) are finite and positive.
 
 ---
 
@@ -128,9 +130,9 @@ Given weighted particles $\{(x_j, w_j)\}_{j=1}^N$ with empirical mean $\hat\mu =
 
 Particles are updated deterministically via:
 
-$$x_j \leftarrow x_j + \Delta t\,\big(b + S(x_j - \hat\mu)\big)$$
+$$x_j \leftarrow \hat\mu + \Delta\mu + A\,(x_j - \hat\mu), \qquad A = \exp(\Delta t\,S), \qquad \Delta\mu = \Delta t\,b$$
 
-which induces the exact Bures–Wasserstein geodesic step $\hat\mu' = \hat\mu + \Delta t\,b$, $\hat\Sigma' = (I + \Delta t\,S)\hat\Sigma(I + \Delta t\,S)^\top$ and composes naturally with `FisherRao()` via `Strang` / `LieTrotter` splitting.
+so that $\hat\mu' = \hat\mu + \Delta\mu$ and $\hat\Sigma' = A\hat\Sigma A^\top \succ 0$. Two safeguards apply per step: each eigenvalue of $\Delta t\,S$ is clipped to $[-\tfrac12, \tfrac12]$, and $\Delta\mu$ is shortened to Mahalanobis length at most 2 under $\hat\Sigma$. For a Gaussian target $\mathcal{N}(m, P^{-1})$ the fixed point is $\hat\mu = m$, $\hat\Sigma = P^{-1}$ (with at least $d + 1$ particles), and the update converges to it when $\Delta t\,\lambda_{\max}(P) < 1$. Larger steps settle into a cycle around the fixed point. The update composes with `FisherRao()` via `Strang` / `LieTrotter` splitting.
 
 ### Wasserstein Newton (`Newton() * Wasserstein()`)
 

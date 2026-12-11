@@ -4,4 +4,5 @@ using Test
     include("grammar_tests.jl")
     include("execution_tests.jl")
     include("turing_tests.jl")
+    include("regression_tests.jl")
 end

@@ -6,6 +6,13 @@ end
 
 function _normalize_logweights!(lw::Vector{T}) where {T}
     lse = _logsumexp(lw)
+    isfinite(lse) || throw(
+        DomainError(
+            lse,
+            "Log-weights cannot be normalised: their logsumexp is $lse. This happens when " *
+            "the target log density is -Inf at every particle, or NaN or +Inf at some particle.",
+        ),
+    )
     lw .-= lse
     return lw
 end

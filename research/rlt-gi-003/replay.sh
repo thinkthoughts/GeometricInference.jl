@@ -49,7 +49,7 @@ julia scripts/gi003e_corruption.jl ../rlt-gi-002/results "$FRESH/E2_corruption_s
 julia scripts/gi003e_vps.jl > "$FRESH/E3.log" 2>&1 && grep -c PASS_INVARIANT results/E_criteria/E3_vps_reported.tsv | grep -q 3 && step "VPS-reported values (3 PASS_INVARIANT)" PASS || step "VPS-reported values" FAIL
 
 # 4. regression tests
-julia --project=. scripts/test_gi003.jl > "$FRESH/tests.log" 2>&1 && step "test_gi003.jl ($(grep -oE 'RLT-GI-003 \|\s+[0-9]+' "$FRESH/tests.log" | awk '{print $3}') pass)" PASS || step "test_gi003.jl" FAIL
+julia --project=. scripts/test_gi003.jl > "$FRESH/tests.log" 2>&1 && step "test_gi003.jl ($(grep -oE 'RLT-GI-003\s+\|\s+[0-9]+' "$FRESH/tests.log" | awk '{print $3}') pass)" PASS || step "test_gi003.jl" FAIL
 
 # 5. Lean
 if command -v lean >/dev/null 2>&1; then

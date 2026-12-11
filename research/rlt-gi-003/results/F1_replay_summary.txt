@@ -1,0 +1,20 @@
+RLT-GI-003 replay summary (fresh clone of adfbe98, this session)
+julia 1.13.3                                         PASS
+predecessor 7281ee5 is ancestor                      PASS
+upstream files unchanged vs pin                      PASS
+RLT-GI-002 evidence unchanged vs 7281ee5             PASS
+pre-registered criteria unchanged since 8932ec1      PASS
+MANIFEST.sha256                                      PASS
+classification re-derived identically                PASS
+attribution (A1, A2) identical                       PASS
+gi003b_dynamics.jl                                   PASS
+gi003c_seeds.jl                                      PASS
+dynamics and seed results identical                  PASS
+corruption suite + 5 variants as expected            PASS
+VPS-reported values (3 PASS_INVARIANT)               PASS
+test_gi003.jl ( pass)                                PASS
+Lean GI003 (11 theorems, axiom audit)                PASS
+RLT GI003.R5–R7 ACCEPT, hashes match               PASS
+VIS-002 JS reference vs Julia vectors                PASS
+EXIT 0
+note: the test-count label printed empty in this run (the regex expected one space before '|'); fixed in the following commit. Test summary line from that run: RLT-GI-003 | 6816 6816 15.0s

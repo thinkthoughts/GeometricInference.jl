@@ -1,0 +1,15 @@
+RLT-GI-002 replay summary (fresh clone, this session)
+julia version                                PASS (1.13.3)
+source pin is ancestor of HEAD               PASS
+upstream files unchanged vs pin              PASS (src test docs ext Project.toml)
+evidence manifest (MANIFEST.sha256)          PASS
+GI-002 baseline Pkg.test at pin              PASS (68/68)
+gi002a_correspondence.jl                     PASS
+gi002b_convergence.jl                        PASS
+gi002c_stability.jl                          PASS
+regression tests at pin (defects detected)   PASS (10 pass, 16 fail as expected)
+fresh results match committed results        PASS
+proposal branch Pkg.test                     PASS (94/94: 68 original + 26 regression)
+Lean GI002.lean (14 theorems, axiom audit)   PASS
+RLT kernel: GI002.R1–R3 (PEANO-ARITH)      PASS (3 ACCEPT, proof hashes match)
+EXIT 0

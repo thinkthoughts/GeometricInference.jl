@@ -1,0 +1,47 @@
+Wasserstein()                                        OK             finite state
+Stein(k)                                             OK             finite state
+Wasserstein() ⊕ 0.5*FisherRao()                      OK             finite state
+(Newton()*FisherRao()) ↓ FullRankGaussian()          MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+Newton()*Stein(k)                                    OK             finite state
+(Wasserstein() ⊕ 0.5*Stein(k)) ↓ GaussianMixture(5)  MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+CovPreconditioner()*Wasserstein()                    MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+M*Wasserstein() ⊕ FisherRao() ⊕ Stein(k)             MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+Stein(MedianRBF())                                   OK             finite state
+Wasserstein() ↓ FullRankGaussian()                   OK             finite state
+Wasserstein() ↓ MeanFieldGaussian()                  OK             finite state
+Newton()*Wasserstein()                               OK             finite state
+Newton()*Stein(MedianRBF())                          OK             finite state
+(Newton()*Wasserstein()) ⊕ 0.5*FisherRao()           OK             finite state
+(Wasserstein() ↓ FullRankGaussian()) ⊕ FisherRao()   OK             finite state
+Constrained(Wasserstein(), BoxConstraint)            OK             finite state
+Wasserstein() ⊕ Constrain(BoxConstraint)             OK             finite state
+MatrixPreconditioner(M)*Wasserstein()                MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+2.0*(Wasserstein() ⊕ FisherRao())                    MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+Constrained(Wasserstein() ⊕ FisherRao(), Box)        MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+Stein(Matern32Kernel())                              MethodError    MethodError: no method matching _rbf_h2(::Matern32Kernel{Distances.Euc
+Wasserstein() with integrator=Strang                 MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+Wasserstein() ⊕ FisherRao() with integrator=ForwardEuler MethodError    MethodError: no method matching step_geometry!(::MersenneTwister, ::Pa
+# substep sequence executed by the package's SumGeometry dispatch, dt = 0.1
+Strang A⊕B            A(0.05) → B(0.1) → A(0.05)
+Strang A⊕B⊕C          A(0.05) → B(0.05) → C(0.1) → B(0.05) → A(0.05)
+Strang A⊕2B           A(0.05) → B(0.2) → A(0.05)
+LieTrotter A⊕B⊕C      A(0.1) → B(0.1) → C(0.1)
+default for A⊕B       A(0.05) → B(0.1) → A(0.05)
+Test Summary:          | Pass  Total  Time
+A2 splitting structure |    5      5  0.3s
+Test Summary:                 | Pass  Total  Time
+A3 documented update formulas |    4      4  3.5s
+ULA (docs execution.md)                                     0.000000000e+00
+Fisher–Rao log-weight update (docs execution.md)            0.000000000e+00
+BW full-rank dt=0.05: |executed − documented affine|        7.472652489e-03
+BW full-rank dt=0.05: |executed − exp(dt S) form|           2.220446049e-16
+BW full-rank dt=0.4: |executed − documented affine|         3.172973117e-01
+BW full-rank dt=0.4: |executed − exp(dt S) form|            9.933475617e-01
+2.0       accepted (weight=2.0)
+1.0e-300  accepted (weight=1.0e-300)
+1.0e300   accepted (weight=1.0e300)
+Inf       accepted (weight=Inf)
+NaN       rejected (ArgumentError)
+0.0       rejected (ArgumentError)
+-1.0      rejected (ArgumentError)
+true      accepted (weight=true)

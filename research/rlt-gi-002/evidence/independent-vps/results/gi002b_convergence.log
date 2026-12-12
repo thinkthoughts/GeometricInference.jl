@@ -1,0 +1,36 @@
+Test Summary:                                       | Pass  Total  Time
+D1 premise: one-particle Stein is the gradient flow |    2      2  4.7s
+D1_strang_stein_halfstein          Strang(dt): Stein(k) ⊕ 0.5*Stein(k) [package]  fitted 0.9998  last 1.0000  (expected 1 (Euler substeps))
+D1_lie_stein_halfstein             LieTrotter(dt): Stein(k) ⊕ 0.5*Stein(k) [package] fitted 0.9998  last 1.0000  (expected 1)
+D1_euler_scaled_stein              ForwardEuler(dt): 1.5*Stein(k) [package]       fitted 0.9994  last 0.9999  (expected 1)
+D1_strang_newtonstein_stein        Strang(dt): (Newton()*Stein(k)) ⊕ Stein(k) [package] fitted 1.0001  last 1.0000  (expected 1 (Euler substeps))
+Test Summary:                                                              | Pass  Total  Time
+D1 scalar amplification polynomial (matches Lean GI002.strangEuler_expand) |    3      3  0.0s
+D2_strang_exact                    Strang dispatch, exact subflows                fitted 2.0000  last 2.0000  (expected 2)
+D2_strang_euler                    Strang dispatch, Euler subflows                fitted 1.0018  last 1.0003  (expected 1)
+D2_strang_rk2                      Strang dispatch, second-order subflows         fitted 2.0035  last 2.0006  (expected 2)
+D2_lietrotter_exact                LieTrotter dispatch, exact subflows            fitted 0.9993  last 0.9999  (expected 1)
+D2_strang3_exact                   Strang dispatch, 3 terms, exact subflows       fitted 2.0000  last 2.0000  (expected 2)
+D2_strang_scaled_exact             Strang dispatch, A ⊕ 2*B, exact subflows       fitted 2.0000  last 2.0000  (expected 2)
+D3_heun_independent                Heun on A+B (independent of package)           fitted 2.0044  last 2.0008  (expected 2)
+D3_heun_via_package                LinFlow(A+B,:rk2) via package ForwardEuler     fitted 2.0044  last 2.0008  (expected 2)
+Test Summary:                               | Pass  Total  Time
+D3 package-run Heun equals independent Heun |    3      3  0.1s
+Test Summary: | Pass  Total  Time
+D orders      |    8      8  0.0s
+Test Summary:                                                     | Pass  Total  Time
+S correspondence: package one-step map = composed linear substeps |    6      6  1.4s
+S_strong_exact_ULA                 ULA: RMS |X_h(T) − X(T)| closed form           fitted 1.0007  last 1.0001  (expected 1 (additive noise))
+S_strong_exact_SteinW              SteinW: RMS |X_h(T) − X(T)| closed form        fitted 1.0002  last 1.0000  (expected 1 (additive noise))
+S_weak_mean_ULA                    ULA: |E X_h(T) − E X(T)| closed form           fitted 1.0008  last 1.0001  (expected 1)
+S_weak_m2_ULA                      ULA: |E X_h(T)² − E X(T)²| closed form         fitted 1.0013  last 1.0002  (expected 1)
+S_weak_mean_SteinW                 SteinW: |E X_h(T) − E X(T)| closed form        fitted 1.0004  last 1.0001  (expected 1)
+S_weak_m2_SteinW                   SteinW: |E X_h(T)² − E X(T)²| closed form      fitted 0.9997  last 0.9999  (expected 1)
+S_weak_mean_WW                     WW: |E X_h(T) − E X(T)| closed form            fitted 1.0004  last 1.0001  (expected 1)
+S_weak_m2_WW                       WW: |E X_h(T)² − E X(T)²| closed form          fitted 1.0006  last 1.0001  (expected 1)
+S_strong_MC_ULA                    MC strong order 1.0287
+S_strong_MC_SteinW                 MC strong order 1.0176
+Test Summary:                         | Pass  Total  Time
+S Monte Carlo agrees with closed form |   14     14  0.0s
+
+wrote /tmp/tmp.gshOyC2qjA/results/B_summary.tsv

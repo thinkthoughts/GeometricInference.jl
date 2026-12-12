@@ -1,0 +1,7 @@
+quantity	max_abs_difference
+ULA (docs execution.md)	0.000000000e+00
+Fisher–Rao log-weight update (docs execution.md)	0.000000000e+00
+BW full-rank dt=0.05: |executed − documented affine|	7.472652489e-03
+BW full-rank dt=0.05: |executed − exp(dt S) form|	2.220446049e-16
+BW full-rank dt=0.4: |executed − documented affine|	3.172973117e-01
+BW full-rank dt=0.4: |executed − exp(dt S) form|	9.933475617e-01

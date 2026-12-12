@@ -1,0 +1,38 @@
+B1 cond4 dt·λmax=0.5      max rel diff first 50 steps 1.81e-15; stiff-mean deviation >0.1σ first at none ≤ 3000
+B1 cond4 dt·λmax=5        max rel diff first 50 steps 1.48e-05; stiff-mean deviation >0.1σ first at 60
+B1 cond16 dt·λmax=5e6     max rel diff first 50 steps 3.43e-07; stiff-mean deviation >0.1σ first at 99
+B2 divergence (>0.1σ): 256 vs 512 bits at step 329; 512 vs 1024 at 644; package Float64 vs 1024 at 63
+B2 finite-time Lyapunov exponent ≈ 0.5633 per step; bits needed for step 20000 ≈ 16254
+B3 P=[2.0 0.0; 0.0 0.5]           dt=0.3    dt·λmax=0.6000  ρ=0.8500 |eig(J) − predicted|=5.6e-17  locally stable
+B3 P=[2.0 0.0; 0.0 0.5]           dt=0.6    dt·λmax=1.2000  ρ=1.4000 |eig(J) − predicted|=5.6e-17  locally unstable
+B3 P=[2.0 0.7; 0.7 1.0]           dt=0.2    dt·λmax=0.4720  ρ=0.8720 |eig(J) − predicted|=1.7e-16  locally stable
+B3 P=[2.0 0.7; 0.7 1.0]           dt=0.45   dt·λmax=1.0621  ρ=1.1242 |eig(J) − predicted|=2.2e-16  locally unstable
+B3 P=[100.0 0.0; 0.0 0.01]        dt=0.005  dt·λmax=0.5000  ρ=1.0000 |eig(J) − predicted|=2.1e-17  locally stable
+B3 P=[100.0 0.0; 0.0 0.01]        dt=0.05   dt·λmax=5.0000  ρ=9.0000 |eig(J) − predicted|=0.0e+00  locally unstable
+B3 P=[3.0 -1.0; -1.0 2.0]         dt=0.31   dt·λmax=1.1216  ρ=1.2432 |eig(J) − predicted|=4.4e-16  locally unstable
+Test Summary:             | Pass  Total  Time
+B3 analytical multipliers |    1      1  0.2s
+B4 scalar x=0.1    fixed 241  2-cycle   0  other 0  (late values 1.000000/1.000000)
+B4 scalar x=0.5    fixed 241  2-cycle   0  other 0  (late values 1.000000/1.000000)
+B4 scalar x=0.9    fixed 241  2-cycle   0  other 0  (late values 1.000000/1.000000)
+B4 scalar x=0.99   fixed 241  2-cycle   0  other 0  (late values 1.000000/1.000000)
+B4 scalar x=0.999  fixed 241  2-cycle   0  other 0  (late values 1.000000/1.000000)
+B4 scalar x=1.001  fixed   1  2-cycle 240  other 0  (late values 0.948116/1.057891)
+B4 scalar x=1.01   fixed   1  2-cycle 240  other 0  (late values 0.853489/1.207236)
+B4 scalar x=1.1    fixed   1  2-cycle 240  other 0  (late values 0.677305/1.841107)
+B4 scalar x=1.5    fixed   1  2-cycle 240  other 0  (late values 0.700000/1.902797)
+B4 scalar x=2      fixed   1  2-cycle 240  other 0  (late values 0.700000/1.902797)
+B4 scalar x=3      fixed   1  2-cycle 240  other 0  (late values 0.700000/1.902797)
+B4 scalar x=10     fixed   1  2-cycle 240  other 0  (late values 0.700000/1.902797)
+B4 flip x=1.0001  amplitude 1.702410969e-02  ratio 1.702410969e+00
+B4 flip x=1.001   amplitude 5.188377402e-02  ratio 1.640708995e+00
+B4 flip x=1.01    amplitude 1.465113758e-01  ratio 1.465113758e+00
+B4 flip x=1.04    amplitude 2.506121296e-01  ratio 1.253060648e+00
+B4 2-D P=[2.0 0.7; 0.7 1.0]         dt·λmax=0.9441 ρ=0.888186 n=269 converged 200/200 random starts
+B4 2-D P=[100.0 0.0; 0.0 0.01]      dt·λmax=0.9900 ρ=0.999901 n=303031 converged 20/20 random starts
+B4 2-D P=[2.0 0.7; 0.7 1.0]         dt·λmax=1.1801 ρ=1.360233 n=20000 converged 0/200 random starts
+B4 2-D P=[100.0 0.0; 0.0 0.01]      dt·λmax=1.0100 ρ=1.020000 n=20000 converged 0/20 random starts
+B4 cond16 dt=0.05, floor 1e-6 (package)        mean err 9.456e+01  cov err 4.820e+15  eig ratio 3.41e-13
+B4 cond16 dt=0.05, floor 0                     mean err 5.957e-01  cov err 1.000e+00  eig ratio 3.13e-11
+B4 cond16 dt=5e-9 (dt·λmax=0.5), floor 1e-6    mean err 1.088e-04  cov err 1.000e+00  eig ratio 1.26e-08
+B4 cond16 dt=5e-9, floor 0                     mean err 1.088e-04  cov err 1.000e+00  eig ratio 1.26e-08

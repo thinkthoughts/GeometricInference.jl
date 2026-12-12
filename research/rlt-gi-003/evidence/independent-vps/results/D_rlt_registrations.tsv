@@ -1,0 +1,3 @@
+GI003.R5	ACCEPT	b1ac24e01008eba2d0118e8f840b312fbd84c784ad7366c650ed74ab7563f770	GI003.mahalanobis_component_identity (ℕ form: (cx₁ − ax₂)² + 2acx₁x₂ = c²x₁² + a²x₂², with cx₁ − ax₂ = 3 written as its value)
+GI003.R6	ACCEPT	6ddaad025872e0031462e5f1d8475e235cf01278c71f84ef94eee2242ff4af92	GI003.local_stability_iff (ℕ form of one covariance multiplier numerator: (b − a₁ − a₂) + a₁ + a₂ = b)
+GI003.R7	ACCEPT	076c089f6223698f238349b917e694064234699da708d7a4fd0f15a9e8557629	GI003.doubling_horizon (2⁸·d₀ at d₀ = 1; n = 9 exceeds the 1,000,000 term-node limit)

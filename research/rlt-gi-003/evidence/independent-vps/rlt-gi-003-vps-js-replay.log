@@ -1,0 +1,9 @@
+scalar_x0.5      pointwise max|ΔΣ| first 50 steps 0.00e+0  terminal meanErr JS 1.18027e-16 Julia 1.18027e-16
+scalar_x0.99     pointwise max|ΔΣ| first 200 steps 4.44e-16  terminal meanErr JS 0.00000 Julia 0.00000
+scalar_x1.01     pointwise max|ΔΣ| first 200 steps 1.78e-15  terminal meanErr JS 0.00000 Julia 0.00000
+scalar_x1.5      pointwise max|ΔΣ| first 200 steps 1.11e-15  terminal meanErr JS 8.26959e-62 Julia 8.26959e-62
+scalar_x3.0      horizon   max|ΔΣ| first 20 steps 0.00e+0  terminal meanErr JS 1.42029 Julia 0.163447
+cond4_dt0.005    pointwise max|ΔΣ| first 300 steps 2.66e-15  terminal meanErr JS 0.107131 Julia 0.107131
+cond4_dt0.05     horizon   max|ΔΣ| first 20 steps 0.00e+0  terminal meanErr JS 0.0991159 Julia 0.0987912
+full_P_dt0.2     pointwise max|ΔΣ| first 200 steps 2.00e-15  terminal meanErr JS 4.05453e-13 Julia 4.05453e-13
+ALL VIS-002 REFERENCE CHECKS PASS

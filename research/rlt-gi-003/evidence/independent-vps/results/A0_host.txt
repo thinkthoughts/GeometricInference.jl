@@ -1,0 +1,4 @@
+auto-detected kernel on this host: LBTConfig([ILP64] libopenblas64_.so)Cooperlake
+Architecture:                            x86_64
+Model name:                              AMD EPYC 9354P 32-Core Processor
+OPENBLAS_CORETYPE=Haswell

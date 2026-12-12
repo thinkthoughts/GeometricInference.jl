@@ -1,0 +1,30 @@
+K01  B_summary fitted order 0.9998 → 1.9998               expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K02  DETERMINED error ×(1+1e-5)                           expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K03  near-zero DETERMINED 0 → 1e-10 (A3 ULA)              expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K04  CHAOTIC cond4 mean 0.290 → 2.5 (bound 2.4754)        expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K05  CHAOTIC cond4 mean → NaN                             expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K06  CHAOTIC cond4 mean → negative                        expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K07  DETERMINED cond4 cov ×(1+1e-5)                       expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K08  DIVERGENT cond16 mean → 9.0e6 (threshold 9.186e6)    expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K09  DIVERGENT cond16 rank 1 → 2                          expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K10  DIVERGENT cond16 cov → 1e10 (threshold 1.083e11)     expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K11  CHAOTIC x=2.1 mean → 2.7 (bound 2.6524)              expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K12  2-cycle values x=1.5 first entry +1e-4               expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K13  near-zero DETERMINED x=0.9 mean 1.4e-17 → 1e-9       expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K14  stiff-mean trajectory step 100 +1e-3                 expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K15  C_stability text classification changed              expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K16  A1 dispatch outcome MethodError → OK                 expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K17  file deleted (B_summary.tsv)                         expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K18  row deleted (B_D1_strang_stein_halfstein.tsv)        expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K19  DETERMINED_BY_ENSEMBLE d=5,N=4 mean ×(1+1e-4)        expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K20  DETERMINED cond8 (dt·λmax=500) mean ×(1+1e-4)        expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+K21  two corruptions: K04 + K07                           expected DOES_NOT_REPRODUCE observed DOES_NOT_REPRODUCE as expected
+L01  limit: CHAOTIC cond4 mean → 2.47 (inside bound)      expected REPRODUCES         observed REPRODUCES         as expected
+L02  limit: DETERMINED error ×(1+1e-7) (below rtol)       expected REPRODUCES         observed REPRODUCES         as expected
+L03  limit: DIVERGENT cond16 mean → 1e20                  expected REPRODUCES         observed REPRODUCES         as expected
+A3_gi002_under_skylakex      observed REPRODUCES
+A3_gi002_under_Sandybridge   observed REPRODUCES
+A3_gi002_under_Nehalem       observed REPRODUCES
+A3_gi002_under_Prescott      observed REPRODUCES
+A3_gi002_under_auto          observed REPRODUCES
+ALL CASES AS EXPECTED
